@@ -1,8 +1,29 @@
-مشروع Android تجريبي لتطبيق Yalla Ludo Free Gems
 
-- افتح المشروع في Android Studio.
-- انتظر مزامنة Gradle.
-- من قائمة Build اختر Build Bundle(s) / APK(s) ثم Build APK(s).
-- ملف APK الناتج يظهر عادة في app/build/outputs/apk/debug/app-debug.apk.
+let levels = [
+{name:"مبتدئ",min:0,next:100},
+{name:"فضي",min:100,next:300},
+{name:"ذهبي",min:300,next:600},
+{name:"ماسي",min:600,next:1000},
+{name:"ملك الجواهر",min:1000,next:1000}
+];
 
-مهم: هذا تطبيق مستقل للتجربة فقط. الجواهر والطلبات افتراضية ولا تتصل بخوادم Yalla Ludo ولا تشحن حساباً حقيقياً. لا تطلب كلمة مرور اللاعب أو رمز التحقق.
+let current = levels.findLast
+  ? levels.findLast(x => data.points >= x.min)
+  : [...levels].reverse().find(x => data.points >= x.min);
+
+document.getElementById("levelName").textContent =
+"🏆 " + current.name;
+
+let progress = current.next === current.min
+  ? 100
+  : Math.min(100, (data.points-current.min) /
+    (current.next-current.min)*100);
+
+document.getElementById("levelProgress").style.width =
+progress + "%";
+
+document.getElementById("levelInfo").textContent =
+current.name === "ملك الجواهر"
+? "وصلت إلى أعلى مستوى!"
+: data.points + " نقطة — تحتاج " +
+(current.next-data.points) + " نقطة للمستوى التالي";
