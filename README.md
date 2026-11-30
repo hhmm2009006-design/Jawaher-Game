@@ -1,4 +1,11 @@
 
+<section class="card">
+<h3>🏆 مستواك الحالي</h3>
+<div class="levelname" id="levelName">مبتدئ</div>
+<div class="levelbar"><div id="levelProgress"></div></div>
+<div id="levelInfo" style="text-align:center">0 نقطة</div>
+</section>
+
 let levels = [
 {name:"مبتدئ",min:0,next:100},
 {name:"فضي",min:100,next:300},
