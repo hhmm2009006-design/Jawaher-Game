@@ -1,28 +1,194 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yalla Ludo Free Gems</title><style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#087d62,#064b45);font-family:Tahoma,Arial;color:white}
-main{max-width:480px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;margin:12px 0 20px}.pill{background:#064d40;border-radius:28px;padding:12px 18px;font-weight:bold}
-h1{text-align:center;color:#ffe875;font-size:23px}.sub{text-align:center;color:#baf6df;font-size:13px;margin-bottom:18px}
-.card{background:linear-gradient(135deg,#2ed6ad,#087e70);border:3px solid #d5ed73;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 0 #045b4c}
-.balance{text-align:center;font-size:34px;font-weight:bold;color:#fff36a;margin:10px}
-label{display:block;margin:12px 0 6px}input{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pack{background:linear-gradient(#b8f6ff,#2e9bb9);border:3px solid #d8ffff;color:#064e63;border-radius:14px;padding:14px 8px;text-align:center;font-weight:bold}
-button{border:0;border-radius:12px;background:#73df00;color:#164b10;font-weight:bold;padding:12px;width:100%;font-size:16px;margin-top:10px}.gift{background:#ffe36b;color:#594400}
-#msg{text-align:center;color:#fff3a3;min-height:28px;margin-top:10px;font-size:14px}.note{font-size:12px;line-height:1.7;color:#d8fff0;text-align:center}
-</style></head><body><main>
-<div class="top"><span class="pill">💎 <span id="g">5,000</span></span><span class="pill">🪙 245,439</span></div>
-<h1>Yalla Ludo Free Gems</h1><div class="sub">تطبيق مستقل — نسخة تجريبية</div>
-<section class="card"><div style="text-align:center">👑 مستوى رويال 0</div><div class="balance">💎 <span id="b">5,000</span></div><div style="text-align:center">رصيد الجواهر التجريبي</div></section>
-<section class="card"><div style="text-align:center;color:#fff36a;font-weight:bold">🎁 هديتك التجريبية: 5,000 جوهرة</div>
-<label for="id">ID اللاعب (للتجربة فقط)</label><input id="id" inputmode="numeric" placeholder="أدخل ID تجريبي">
-<div class="grid" style="margin-top:14px">
-<div class="pack">💎 400 جوهرة<button onclick="pick(400)">اختيار</button></div><div class="pack">💎 1,800 جوهرة<button onclick="pick(1800)">اختيار</button></div>
-<div class="pack">💎 5,000 جوهرة<button onclick="pick(5000)">اختيار</button></div><div class="pack">💎 16,000 جوهرة<button onclick="pick(16000)">اختيار</button></div>
-<div class="pack">💎 53,700 جوهرة<button onclick="pick(53700)">اختيار</button></div><div class="pack">💎 161,700 جوهرة<button onclick="pick(161700)">اختيار</button></div></div>
-<div id="msg"></div><button class="gift" onclick="claim()">استلام 5,000 جوهرة تجريبية إضافية</button></section>
-<div class="note">هذه جواهر افتراضية داخل التطبيق فقط، ولا تنتقل إلى حساب Yalla Ludo الحقيقي. لا تدخل كلمة المرور أو رمز التحقق.</div>
-</main><script>
-let gems=5000;function draw(){g.textContent=b.textContent=gems.toLocaleString('en-US')}
-function pick(n){let v=document.getElementById('id').value.trim();msg.textContent=v?'تم اختيار '+n.toLocaleString('en-US')+' جوهرة للمعرّف '+v+' — طلب تجريبي فقط، لم يتم الشحن.':'أدخل ID تجريبياً أولاً.'}
-function claim(){gems+=5000;draw();msg.textContent='أضيفت 5,000 جوهرة افتراضية إلى رصيد التطبيق فقط.'}
-</script></body></html>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة جواهر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#087d62,#064b45);font-family:Tahoma,Arial;color:white}
+main{max-width:480px;margin:auto;padding:16px}
+.top{display:flex;justify-content:space-between;gap:8px;margin:12px 0 20px}
+.pill{background:#064d40;border-radius:28px;padding:12px;font-weight:bold}
+h1{text-align:center;color:#ffe875;font-size:24px}
+.sub{text-align:center;color:#baf6df;font-size:13px}
+.card{background:linear-gradient(135deg,#2ed6ad,#087e70);border:2px solid #d5ed73;border-radius:18px;padding:16px;margin:14px 0}
+.balance{text-align:center;font-size:32px;font-weight:bold;color:#fff36a;margin:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#075c50;padding:14px;border-radius:12px;text-align:center}
+label{display:block;margin:12px 0 6px}
+input{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;text-align:center}
+button{border:0;border-radius:12px;background:#73df00;color:#164b10;font-weight:bold;padding:13px;width:100%;font-size:16px;margin-top:10px}
+.gift{background:#ffe36b;color:#594400}
+.blue{background:#b8f6ff;color:#064e63}
+.danger{background:#ffb6a8;color:#76251a}
+#msg{text-align:center;color:#fff3a3;min-height:28px;margin-top:12px;line-height:1.7}
+.item{background:#075c50;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.7}
+.note{font-size:12px;line-height:1.8;color:#d8fff0;text-align:center}
+</style>
+</head>
+<body>
+<main>
+
+<h1>💎 لعبة جواهر</h1>
+<div class="sub">اجمع النقاط واربح جواهر تجريبية داخل التطبيق</div>
+
+<section class="card">
+<div class="stats">
+<div class="stat">💎 الجواهر<br><b id="gems">5000</b></div>
+<div class="stat">🪙 النقاط<br><b id="points">0</b></div>
+</div>
+</section>
+
+<section class="card">
+<h3>👤 حساب اللاعب</h3>
+<label for="playerId">ID اللاعب (للتجربة فقط)</label>
+<input id="playerId" placeholder="أدخل ID حسابك">
+<button onclick="saveId()">حفظ ID</button>
+</section>
+
+<section class="card">
+<h3>🎮 اجمع النقاط</h3>
+<p>اضغط على زر اللعب لتحصل على 10 نقاط.</p>
+<button onclick="playGame()">العب واجمع 10 نقاط</button>
+<button class="blue" onclick="exchangePoints()">حوّل 100 نقطة إلى 10 جواهر تجريبية</button>
+</section>
+
+<section class="card">
+<h3>🎁 المكافأة اليومية</h3>
+<p>احصل على 20 نقطة مرة واحدة كل يوم.</p>
+<button class="gift" onclick="dailyGift()">استلام المكافأة اليومية</button>
+</section>
+
+<section class="card">
+<h3>💎 باقات الجواهر التجريبية</h3>
+<div class="stats">
+<div class="stat">400 جوهرة<button onclick="requestPack(400)">اختيار</button></div>
+<div class="stat">1,800 جوهرة<button onclick="requestPack(1800)">اختيار</button></div>
+<div class="stat">5,000 جوهرة<button onclick="requestPack(5000)">اختيار</button></div>
+<div class="stat">16,000 جوهرة<button onclick="requestPack(16000)">اختيار</button></div>
+<div class="stat">53,700 جوهرة<button onclick="requestPack(53700)">اختيار</button></div>
+<div class="stat">161,700 جوهرة<button onclick="requestPack(161700)">اختيار</button></div>
+</div>
+<div id="msg"></div>
+</section>
+
+<section class="card">
+<h3>📋 سجل الطلبات والنشاط</h3>
+<div id="history"></div>
+</section>
+
+<p class="note">
+هذه نسخة تجريبية. النقاط والجواهر افتراضية داخل التطبيق فقط، ولا يمكن تحويلها إلى حساب Yalla Ludo أو شحنها. الشحن الحقيقي يتطلب قناة رسمية ومصرحاً بها. لا تدخل كلمة المرور أو رمز التحقق.
+</p>
+
+</main>
+
+<script>
+const defaults = {
+gems:5000,
+points:0,
+playerId:"",
+history:[],
+lastDaily:""
+};
+
+let data;
+try {
+data = JSON.parse(localStorage.getItem("jawaherGame")) || defaults;
+} catch(e) {
+data = defaults;
+}
+
+function save(){
+localStorage.setItem("jawaherGame",JSON.stringify(data));
+draw();
+}
+
+function draw(){
+document.getElementById("gems").textContent=data.gems.toLocaleString("en-US");
+document.getElementById("points").textContent=data.points.toLocaleString("en-US");
+document.getElementById("playerId").value=data.playerId || "";
+
+const history=document.getElementById("history");
+history.innerHTML="";
+
+if(data.history.length===0){
+history.innerHTML='<div class="item">لا يوجد نشاط حتى الآن.</div>';
+}else{
+data.history.slice().reverse().forEach(item=>{
+const div=document.createElement("div");
+div.className="item";
+div.textContent=item;
+history.appendChild(div);
+});
+}
+}
+
+function log(text){
+data.history.push(new Date().toLocaleString("ar-IQ")+" — "+text);
+if(data.history.length>50)data.history.shift();
+}
+
+function message(text){
+document.getElementById("msg").textContent=text;
+}
+
+function saveId(){
+data.playerId=document.getElementById("playerId").value.trim();
+if(!data.playerId){
+message("أدخل 20091594351ID أولاً.");
+return;
+}
+log("تم حفظ20091594351 ID اللاعب للتجربة.");
+save();
+message("تم حفظ ID داخل التطبيق.");
+}
+
+function playGame(){
+data.points+=10;
+log("جمعت 10 نقاط من اللعب.");
+save();
+message("ممتاز! حصلت على 10 نقاط.");
+}
+
+function exchangePoints(){
+if(data.points<100){
+message("تحتاج إلى 100 نقطة للتحويل.");
+return;
+}
+data.points-=100;
+data.gems+=10;
+log("حوّلت 100 نقطة إلى 10 جواهر تجريبية.");
+save();
+message("تمت إضافة 10 جواهر تجريبية إلى رصيدك.");
+}
+
+function dailyGift(){
+const today=new Date().toLocaleDateString("en-CA");
+if(data.lastDaily===today){
+message("استلمت مكافأتك اليومية بالفعل. ارجع غداً.");
+return;
+}
+data.lastDaily=today;
+data.points+=20;
+log("استلمت المكافأة اليومية: 20 نقطة.");
+save();
+message("مبروك! حصلت على 20 نقطة يومية.");
+}
+
+function requestPack(amount){
+if(!data.playerId){
+message("أدخل ID اللاعب واحفظه20091594351 أولاً.");
+return;
+}
+log("طلب تجريبي لاختيار باقة "+amount.toLocaleString("en-US")+" جوهرة للـ ID: "+data.playerId+". لم يتم الشحن.");
+save();
+message("تم تسجيل اختيار الباقة كتجربة فقط. لم يتم شحن أي جواهر حقيقية.");
+}
+
+draw();
+</script>
+</body>
+</html>
