@@ -1,49 +1,28 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لعبة جواهر</title>
-<style>
-body {
-  background: #15102d;
-  color: white;
-  text-align: center;
-  font-family: Arial;
-  padding: 25px;
-}
-.card {
-  background: #29204b;
-  padding: 25px;
-  border-radius: 20px;
-  margin-top: 30px;
-}
-button {
-  background: gold;
-  border: none;
-  padding: 15px 25px;
-  border-radius: 12px;
-  font-size: 18px;
-  margin: 10px;
-}
-</style>
-</head>
-<body>
-<h1>💎 لعبة الجواهر 💎</h1>
-<div class="card">
-<h2>رصيدك التجريبي</h2>
-<h1 id="coins">5000</h1>
-<button onclick="play()">العب واجمع جواهر</button>
-<p id="message">أهلاً بك في اللعبة!</p>
-</div>
-<script>
-let coins = 5000;
-function play() {
-  coins += 10;
-  document.getElementById("coins").innerText = coins;
-  document.getElementById("message").innerText =
-  "مبروك! ربحت 10 جواهر تجريبية 💎";
-}
-</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yalla Ludo Free Gems</title><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#087d62,#064b45);font-family:Tahoma,Arial;color:white}
+main{max-width:480px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;margin:12px 0 20px}.pill{background:#064d40;border-radius:28px;padding:12px 18px;font-weight:bold}
+h1{text-align:center;color:#ffe875;font-size:23px}.sub{text-align:center;color:#baf6df;font-size:13px;margin-bottom:18px}
+.card{background:linear-gradient(135deg,#2ed6ad,#087e70);border:3px solid #d5ed73;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 0 #045b4c}
+.balance{text-align:center;font-size:34px;font-weight:bold;color:#fff36a;margin:10px}
+label{display:block;margin:12px 0 6px}input{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pack{background:linear-gradient(#b8f6ff,#2e9bb9);border:3px solid #d8ffff;color:#064e63;border-radius:14px;padding:14px 8px;text-align:center;font-weight:bold}
+button{border:0;border-radius:12px;background:#73df00;color:#164b10;font-weight:bold;padding:12px;width:100%;font-size:16px;margin-top:10px}.gift{background:#ffe36b;color:#594400}
+#msg{text-align:center;color:#fff3a3;min-height:28px;margin-top:10px;font-size:14px}.note{font-size:12px;line-height:1.7;color:#d8fff0;text-align:center}
+</style></head><body><main>
+<div class="top"><span class="pill">💎 <span id="g">5,000</span></span><span class="pill">🪙 245,439</span></div>
+<h1>Yalla Ludo Free Gems</h1><div class="sub">تطبيق مستقل — نسخة تجريبية</div>
+<section class="card"><div style="text-align:center">👑 مستوى رويال 0</div><div class="balance">💎 <span id="b">5,000</span></div><div style="text-align:center">رصيد الجواهر التجريبي</div></section>
+<section class="card"><div style="text-align:center;color:#fff36a;font-weight:bold">🎁 هديتك التجريبية: 5,000 جوهرة</div>
+<label for="id">ID اللاعب (للتجربة فقط)</label><input id="id" inputmode="numeric" placeholder="أدخل ID تجريبي">
+<div class="grid" style="margin-top:14px">
+<div class="pack">💎 400 جوهرة<button onclick="pick(400)">اختيار</button></div><div class="pack">💎 1,800 جوهرة<button onclick="pick(1800)">اختيار</button></div>
+<div class="pack">💎 5,000 جوهرة<button onclick="pick(5000)">اختيار</button></div><div class="pack">💎 16,000 جوهرة<button onclick="pick(16000)">اختيار</button></div>
+<div class="pack">💎 53,700 جوهرة<button onclick="pick(53700)">اختيار</button></div><div class="pack">💎 161,700 جوهرة<button onclick="pick(161700)">اختيار</button></div></div>
+<div id="msg"></div><button class="gift" onclick="claim()">استلام 5,000 جوهرة تجريبية إضافية</button></section>
+<div class="note">هذه جواهر افتراضية داخل التطبيق فقط، ولا تنتقل إلى حساب Yalla Ludo الحقيقي. لا تدخل كلمة المرور أو رمز التحقق.</div>
+</main><script>
+let gems=5000;function draw(){g.textContent=b.textContent=gems.toLocaleString('en-US')}
+function pick(n){let v=document.getElementById('id').value.trim();msg.textContent=v?'تم اختيار '+n.toLocaleString('en-US')+' جوهرة للمعرّف '+v+' — طلب تجريبي فقط، لم يتم الشحن.':'أدخل ID تجريبياً أولاً.'}
+function claim(){gems+=5000;draw();msg.textContent='أضيفت 5,000 جوهرة افتراضية إلى رصيد التطبيق فقط.'}
+</script></body></html>
