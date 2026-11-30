@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة جواهر</title>
+<style>
+body {
+  background: #15102d;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  padding: 25px;
+}
+.card {
+  background: #29204b;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 30px;
+}
+button {
+  background: gold;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 18px;
+  margin: 10px;
+}
+</style>
+</head>
+<body>
+<h1>💎 لعبة الجواهر 💎</h1>
+<div class="card">
+<h2>رصيدك التجريبي</h2>
+<h1 id="coins">5000</h1>
+<button onclick="play()">العب واجمع جواهر</button>
+<p id="message">أهلاً بك في اللعبة!</p>
+</div>
+<script>
+let coins = 5000;
+function play() {
+  coins += 10;
+  document.getElementById("coins").innerText = coins;
+  document.getElementById("message").innerText =
+  "مبروك! ربحت 10 جواهر تجريبية 💎";
+}
+</script>
+</body>
+</html>
